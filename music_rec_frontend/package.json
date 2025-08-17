@@ -40,5 +40,8 @@
 	},
 	"keywords": [
 		"svelte"
-	]
+	],
+	"dependencies": {
+		"@sveltejs/adapter-vercel": "^5.9.1"
+	}
 }
