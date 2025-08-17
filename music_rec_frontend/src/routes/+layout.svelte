@@ -1,7 +1,7 @@
 <nav>
-    <a href="/login">Login</a>
-    <a href="/signup">Sign Up</a>
-    <a href="/catalog">Catalog</a>
-    <a href="/playlist-creator">Playlist Creator</a>
+    <a href="/login" sveltekit:prefetch>Login</a>
+    <a href="/signup" sveltekit:prefetch>Sign Up</a>
+    <a href="/catalog" sveltekit:prefetch>Catalog</a>
+    <a href="/playlist-creator" sveltekit:prefetch>Playlist Creator</a>
 </nav>
 <slot />
