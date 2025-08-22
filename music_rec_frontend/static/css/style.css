@@ -8,14 +8,13 @@
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background: linear-gradient(270deg, #c4b5fd, #a5f3fc, #93c5fd, #a7f3d0);
     background-size: 800% 800%;
     animation: gradientShift 60s ease infinite; /* slow drift */
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-attachment: fixed;
+    background: linear-gradient(270deg, #c4b5fd, #a5f3fc, #93c5fd, #a7f3d0) fixed;
 }
 
 @keyframes gradientShift {
@@ -30,7 +29,7 @@ body {
     100% { transform: translateY(0px) translateX(0px); }
 }
 
-.login-container {
+.container {
     width: 100%;
     max-width: 380px;
     padding: 2.5rem;
@@ -40,7 +39,7 @@ body {
     -webkit-backdrop-filter: blur(16px) saturate(180%);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.3);
-    animation: fadeIn 0.6s ease, floaty 6s ease-in-out infinite; /* fade & float */
+    animation: fadeIn 0.6s ease, floaty 6s ease-in-out infinite;
 }
 
 label {
@@ -126,4 +125,68 @@ a:hover {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+nav {
+    width: 100%;
+    max-width: 800px;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0 0 20px 20px;
+    animation: fadeInNav 0.6s ease;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.grid-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.grid-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.grid-item h2 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin: 0.5rem 0;
+}
+
+.grid-item p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
 }
