@@ -1,9 +1,13 @@
+<script>
+    import { username, password, login } from '$lib/index.js';
+</script>
+
 <div class="container">
     <label for="username">Username</label>
-    <input id="username" type="text" bind:value={username} />
+    <input id="username" type="text" bind:value={$username} />
 
     <label for="password">Password</label>
-    <input id="password" type="password" bind:value={password} />
+    <input id="password" type="password" bind:value={$password} />
 
     <button class="login" on:click={login}>Login</button>
 
