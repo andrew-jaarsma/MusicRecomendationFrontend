@@ -4,4 +4,5 @@
     <a href="/catalog" sveltekit:prefetch>Catalog</a>
     <a href="/playlist-creator" sveltekit:prefetch>Playlist Creator</a>
 </nav>
+
 <slot />

@@ -1,9 +1,14 @@
-import { writable } from 'svelte/store';
-import { redirect } from '@sveltejs/kit';
+import { writable } from 'svelte/store'
+import { redirect } from '@sveltejs/kit'
 
-export const username = writable('');
-export const password = writable('');
-export const email = writable('');
+export const username = writable('')
+export const password = writable('')
+export const email    = writable('')
+
+export const mood  = writable('')
+export const style = writable('')
+
+export let playlist = writable()
 
 export function login() {
     username.subscribe(value => alert('Logging in with username: ' + value));
@@ -18,7 +23,15 @@ export function signup() {
     })));
 }
 
+export function signupDirect() {
+    throw redirect(308, "/signup")
+}
+
 export function continueAsGuest() {
-    alert('Continuing as guest');
-    throw redirect(308, '/catalog');
+    alert('Continuing as guest')
+    throw redirect(308, '/playlist-creator')
+}
+
+export function generatePlaylist() {
+    playlist = null
 }

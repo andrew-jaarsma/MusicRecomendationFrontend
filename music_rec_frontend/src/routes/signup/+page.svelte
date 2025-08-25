@@ -1,5 +1,5 @@
 <script>
-    import { username, password, email, signup } from '$lib/index.js';
+    import { username, password, email, signup } from '$lib/index.js'
 </script>
 
 <div class="container">
@@ -22,6 +22,5 @@
     <input id="email" type="email" bind:value={$email} />
 
     <button class="signup" on:click={signup}>Sign Up</button>
-
     <a href="/login">Back to Login</a>
 </div>

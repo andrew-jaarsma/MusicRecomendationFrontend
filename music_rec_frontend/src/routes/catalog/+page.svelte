@@ -4,8 +4,7 @@
         { id: 1, name: "Chill Vibes", date: "2023-10-01", image: "chill-vibes.jpg" },
         { id: 2, name: "Workout Hits", date: "2023-09-15", image: "workout-hits.jpg" },
         { id: 3, name: "Top 50", date: "2023-10-05", image: "top-50.jpg" },
-        // Add more playlists as needed
-    ];
+    ]
 </script>
 
 <h1>Catalog</h1>
