@@ -1,1 +1,5 @@
-<h1>Home Page</h1>
+<script>
+    import { redirect } from "@sveltejs/kit"
+
+    export function load() { throw redirect(308, '/login'); }
+</script>
