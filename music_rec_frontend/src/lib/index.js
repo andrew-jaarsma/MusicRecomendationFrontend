@@ -16,11 +16,29 @@ export function login() {
     throw redirect(308, '/catalog');
 }
 
-export function signup() {
-    username.subscribe(u => password.subscribe(p => email.subscribe(e => {
-        alert(`Signing up with username: ${u}, password: ${p}, and email: ${e}`);
-        throw redirect(308, '/catalog');
-    })));
+export async function signup() {
+    const data = {
+        username: username,
+        email: email,
+        password: password
+    }
+
+    try {
+        const response = await fetch(import.meta.env.AWS_LINK, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+
+        if(!response.ok) alert('Failed to sign up')
+        
+        const result = await response.json()
+        throw redirect(308, '/login')
+    } catch (error) {
+        alert('Error during signup')
+    }
 }
 
 export function signupDirect() {
