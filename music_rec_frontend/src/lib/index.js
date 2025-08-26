@@ -5,8 +5,8 @@ export const username = writable('')
 export const password = writable('')
 export const email    = writable('')
 
-export const mood  = writable('')
-export const style = writable('')
+//export const mood  = writable('')
+//export const style = writable('')
 
 //export let playlist = writable()
 
