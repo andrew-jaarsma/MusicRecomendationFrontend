@@ -37,7 +37,7 @@ export async function signup() {
         const result = await response.json()
         throw redirect(308, '/login')
     } catch (error) {
-        alert('Error during signup')
+        alert('Error during signup:' + error)
     }
 }
 
