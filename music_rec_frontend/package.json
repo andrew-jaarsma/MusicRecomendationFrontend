@@ -42,6 +42,7 @@
 		"svelte"
 	],
 	"dependencies": {
-		"@sveltejs/adapter-vercel": "^5.9.1"
+		"@sveltejs/adapter-vercel": "^5.9.1",
+		"dotenv": "^17.2.1"
 	}
 }

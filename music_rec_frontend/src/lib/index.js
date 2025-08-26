@@ -5,14 +5,14 @@ export const username = writable('')
 export const password = writable('')
 export const email    = writable('')
 
-export const mood  = writable('')
-export const style = writable('')
+//export const mood  = writable('')
+//export const style = writable('')
 
-export let playlist = writable()
+//export let playlist = writable()
 
 export function login() {
-    username.subscribe(value => alert('Logging in with username: ' + value));
-    password.subscribe(value => alert(' and password: ' + value));
+    //username.subscribe(value => alert('Logging in with username: ' + value));
+    //password.subscribe(value => alert(' and password: ' + value));
     throw redirect(308, '/catalog');
 }
 
@@ -24,7 +24,7 @@ export async function signup() {
     }
 
     try {
-        const response = await fetch(import.meta.env.AWS_LINK, {
+        const response = await fetch('https://lkrsym390e.execute-api.us-west-1.amazonaws.com/testing/User', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -51,5 +51,5 @@ export function continueAsGuest() {
 }
 
 export function generatePlaylist() {
-    playlist = null
+    //playlist = null
 }
