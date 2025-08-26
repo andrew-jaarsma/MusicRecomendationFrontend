@@ -1,5 +1,5 @@
 <script>
-    import { username, password, login, signupDirect } from '$lib/index.js'
+    import { username, password, login, signupDirect, continueAsGuest } from '$lib/index.js'
 </script>
 
 <div class="container">
@@ -12,5 +12,5 @@
     <button class="login" on:click={login}>Login</button>
     <button class="signup" on:click={signupDirect}>Sign Up</button>
 
-    <a href="/catalog">Continue as Guest</a>
+    <button class="guest" on:click={continueAsGuest}>Continue as Guest</button>
 </div>

@@ -1,82 +1,145 @@
+/* Root */
 :root {
-    --primary: #6366f1; /* Indigo */
-    --primary-hover: #4f46e5;
-    --secondary: #06b6d4; /* Cyan */
+    --primary:         #6366f1;
+    --primary-hover:   #4f46e5;
+    --secondary:       #06b6d4;
     --secondary-hover: #0891b2;
 }
 
+/* Generic */
 body {
-    margin: 0;
-    font-family: 'Inter', sans-serif;
-    background-size: 800% 800%;
-    animation: gradientShift 60s ease infinite; /* slow drift */
-    min-height: 100vh;
     display: flex;
-    align-items: center;
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    align-items:     center;
     justify-content: center;
+
+    font-family: 'Inter', sans-serif;
+
+    background-size: 800% 800%;
     background: linear-gradient(270deg, #c4b5fd, #a5f3fc, #93c5fd, #a7f3d0) fixed;
-}
 
-@keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-@keyframes floaty {
-    0% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-4px) translateX(2px); }
-    100% { transform: translateY(0px) translateX(0px); }
-}
-
-.container {
-    width: 100%;
-    max-width: 380px;
-    padding: 2.5rem;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    animation: fadeIn 0.6s ease, floaty 6s ease-in-out infinite;
+    animation: gradientShift 60s ease infinite;
 }
 
 label {
     display: block;
+
     margin-bottom: 0.25rem;
+
     font-weight: 600;
+
     color: #fff;
 }
 
 input {
     width: 100%;
-    padding: 0.7rem;
+
+    padding:       0.7rem 1rem 0.7rem 0.7rem;
     margin-bottom: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border:        1px solid rgba(255, 255, 255, 0.3);
     border-radius: 12px;
+
     font-size: 1rem;
+
     color: white;
+
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(4px);
+
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
-    outline: none;
+    box-shadow:   0 0 0 3px rgba(99, 102, 241, 0.3);
+    outline:      none;
 }
 
+a {
+    display: block;
+
+    margin-top: 0.5rem;
+
+    font-size: 0.9rem;
+
+    color:           rgba(255, 255, 255, 0.9);
+    text-align:      center;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Generic Classes */
+.container {
+    width:     100%;
+    max-width: 380px;
+
+    padding: 2.5rem 2.5rem 2.5rem 5rem;
+
+    border-radius: 20px;
+
+    background:              rgba(255, 255, 255, 0.15);
+    backdrop-filter:         blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow:              0 8px 32px rgba(0, 0, 0, 0.25);
+    border:                  1px solid rgba(255, 255, 255, 0.3);
+
+    animation: fadeIn 0.6s ease, floaty 6s ease-in-out infinite;
+}
+
+/* Navigation Bar */
+nav {
+    display: flex;
+
+    width:     100%;
+    max-width: 800px;
+
+    padding: 1rem 2rem;
+
+    position: fixed;
+    top:      0;
+    left:     50%;
+
+    transform: translateX(-50%);
+
+    justify-content: space-between;
+    align-items:     center;
+
+    background:              rgba(255, 255, 255, 0.15);
+    backdrop-filter:         blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow:              0 8px 32px rgba(0, 0, 0, 0.25);
+
+    border:        1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0 0 20px 20px;
+
+    animation: fadeInNav 0.6s ease;
+}
+
+/* Button Styling */
 button {
     width: 100%;
-    padding: 0.8rem;
+
+    padding:       0.8rem;
     margin-bottom: 0.75rem;
-    border: none;
+
+    border:        none;
     border-radius: 12px;
-    font-size: 1rem;
+
+    font-size:   1rem;
     font-weight: 600;
+
     cursor: pointer;
+
     transition: background-color 0.2s, transform 0.1s;
 }
 
@@ -84,6 +147,7 @@ button:hover {
     transform: translateY(-1px);
 }
 
+/* Button Classes */
 button.login {
     background: rgba(99, 102, 241, 0.85);
     color: white;
@@ -91,6 +155,11 @@ button.login {
 
 button.login:hover {
     background: rgba(79, 70, 229, 0.9);
+}
+
+button.login:active {
+    background: white;
+    color: rgb(79, 70, 229);
 }
 
 button.signup {
@@ -102,51 +171,26 @@ button.signup:hover {
     background: rgba(8, 145, 178, 0.9);
 }
 
-a {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.9);
-    text-align: center;
-    cursor: pointer;
-    text-decoration: none;
+button.signup:active {
+    background: white;
+    color: rgb(8, 145, 178);
 }
 
-a:hover {
-    text-decoration: underline;
+button.guest {
+    background: rgba(20, 100, 100, 0.85);
+    color: white;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+button.guest:hover {
+    background: rgba(0, 80, 80, 0.9);
 }
 
-nav {
-    width: 100%;
-    max-width: 800px;
-    padding: 1rem 2rem;
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 0 0 20px 20px;
-    animation: fadeInNav 0.6s ease;
+button.guest:active {
+    background: white;
+    color: rgb(0, 80, 80);
 }
 
+/* Catalog Classes */
 .catalog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -189,4 +233,28 @@ nav {
 .grid-item p {
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.8);
+}
+
+/* Animations */
+@keyframes gradientShift {
+    0% { background-position: 0 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+@keyframes floaty {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-4px) translateX(2px); }
+    100% { transform: translateY(0px) translateX(0px); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

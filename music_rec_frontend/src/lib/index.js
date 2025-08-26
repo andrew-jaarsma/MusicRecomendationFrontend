@@ -1,25 +1,51 @@
 import { writable } from 'svelte/store'
 import { redirect } from '@sveltejs/kit'
 
-export const username = writable('')
-export const password = writable('')
-export const email    = writable('')
+export const username        = writable('')
+export const confirmUsername = writable('')
 
-export const mood  = writable('')
-export const style = writable('')
+export const password        = writable('')
+export const confirmPassword = writable('')
 
-//export let playlist = writable()
+export const email        = writable('')
+export const confirmEmail = writable('')
 
-export function login() {
-    //username.subscribe(value => alert('Logging in with username: ' + value));
-    //password.subscribe(value => alert(' and password: ' + value));
-    throw redirect(308, '/catalog');
+export const genre = writable('')
+
+export let playlist = writable()
+
+export let jwt
+
+//TODO: Replace all urls with .env references oce you get it working.
+
+export async function login() {
+    const data = {
+        email:    email,
+        password: password
+    }
+
+    try {
+        const response = await fetch('https://lkrsym390e.execute-api.us-west-1.amazonaws.com/testing/User', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+
+        if(!response.ok) alert('Failed to login!')
+
+        jwt = await response.json()
+        throw redirect(308, '/catalog')
+    } catch (error) {
+        alert('Error during login:' + error + '!')
+    }
 }
 
 export async function signup() {
     const data = {
         username: username,
-        email: email,
+        email:    email,
         password: password
     }
 
@@ -32,12 +58,12 @@ export async function signup() {
             body: JSON.stringify(data)
         })
 
-        if(!response.ok) alert('Failed to sign up')
+        if(!response.ok) alert('Failed to sign up!')
         
         const result = await response.json()
         throw redirect(308, '/login')
     } catch (error) {
-        alert('Error during signup:' + error)
+        alert('Error during signup:' + error + '!')
     }
 }
 
@@ -50,6 +76,28 @@ export function continueAsGuest() {
     throw redirect(308, '/playlist-creator')
 }
 
-export function generatePlaylist() {
-    //playlist = null
+export async function generatePlaylist() {
+    alert('Generating Playlist...')
+
+    /* const data = {
+        jwt:   jwt,
+        genre: genre
+    }
+
+    try {
+        const response = await fetch('url', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+
+        if(!response.ok) alert('Failed to sign up!')
+
+        playlist = await response.json()
+        throw redirect(308, '/catalog')
+    } catch (error) {
+        alert('Error during signup:' + error + '!')
+    } */
 }
