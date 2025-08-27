@@ -20,12 +20,12 @@ export let jwt
 
 export async function login() {
     const data = {
-        email:    email,
+        email:    username,
         password: password
     }
 
     try {
-        const response = await fetch('https://lkrsym390e.execute-api.us-west-1.amazonaws.com/testing/User', {
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json'
@@ -50,7 +50,7 @@ export async function signup() {
     }
 
     try {
-        const response = await fetch('https://lkrsym390e.execute-api.us-west-1.amazonaws.com/testing/User', {
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
