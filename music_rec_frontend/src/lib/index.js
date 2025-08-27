@@ -25,6 +25,8 @@ export async function login() {
     }
 
     try {
+        console.log("Attempting...")
+
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
             method: 'POST',
             headers: {
@@ -33,9 +35,12 @@ export async function login() {
             body: JSON.stringify(data)
         })
 
+        console.log("Response recieved: " + response)
+
         if(!response.ok) alert('Failed to login!')
 
         jwt = await response.json()
+        console.log("Login response: ", jwt)
         throw redirect(308, '/catalog')
     } catch (error) {
         alert('Error during login:' + error + '!')
