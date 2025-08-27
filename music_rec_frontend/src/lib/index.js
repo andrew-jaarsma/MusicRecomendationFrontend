@@ -28,7 +28,7 @@ export async function login() {
         console.log("Attempting...")
 
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
-            method: 'POST',
+            method: 'OPTIONS',
             headers: {
                 'Content-Type': 'application/json'
             },
