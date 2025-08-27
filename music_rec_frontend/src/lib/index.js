@@ -1,4 +1,4 @@
-import { writable } from 'svelte/store'
+import { writable, get } from 'svelte/store'
 import { redirect } from '@sveltejs/kit'
 
 export const username        = writable('')
@@ -20,8 +20,8 @@ export let jwt
 
 export async function login() {
     const data = {
-        Email:    username,
-        Password: password
+        Email:    get(username),
+        Password: get(password)
     }
 
     try {
