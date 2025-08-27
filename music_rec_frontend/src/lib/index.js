@@ -20,8 +20,8 @@ export let jwt
 
 export async function login() {
     const data = {
-        email:    username,
-        password: password
+        Email:    username,
+        Password: password
     }
 
     try {
