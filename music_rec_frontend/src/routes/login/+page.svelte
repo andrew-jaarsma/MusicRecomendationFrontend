@@ -1,10 +1,10 @@
 <script>
-    import { username, password, login, signupDirect, continueAsGuest } from '$lib/index.js'
+    import { email, password, login, signupDirect, continueAsGuest } from '$lib/index.js'
 </script>
 
 <div class="container">
-    <label for="username">Username</label>
-    <input id="username" type="text" bind:value={$username} />
+    <label for="username">Email</label>
+    <input id="username" type="text" bind:value={$email} />
 
     <label for="password">Password</label>
     <input id="password" type="password" bind:value={$password} />

@@ -1,26 +1,24 @@
 import { writable, get } from 'svelte/store'
 import { redirect } from '@sveltejs/kit'
 
-export const username        = writable('')
-export const confirmUsername = writable('')
+export const firstName = writable('')
+export const lastName  = writable('')
 
-export const password        = writable('')
-export const confirmPassword = writable('')
-
-export const email        = writable('')
-export const confirmEmail = writable('')
+export const email    = writable('')
+export const password = writable('')
 
 export const genre = writable('')
 
 export let playlist = writable()
 
 export let jwt
+export let accessToken
 
 //TODO: Replace all urls with .env references oce you get it working.
 
 export async function login() {
     const data = {
-        Email:    get(username),
+        Email:    get(email),
         Password: get(password)
     }
 
@@ -41,6 +39,9 @@ export async function login() {
 
         jwt = await response.json()
         console.log("Login response: ", jwt)
+
+
+
         throw redirect(308, '/catalog')
     } catch (error) {
         alert('Error during login:' + error + '!')
@@ -49,13 +50,14 @@ export async function login() {
 
 export async function signup() {
     const data = {
-        username: username,
-        email:    email,
-        password: password
+        FirstName: get(firstName),
+        LastName:  get(lastName),
+        Email:     get(email),
+        Password:  get(password)
     }
 
     try {
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/register', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -65,7 +67,7 @@ export async function signup() {
 
         if(!response.ok) alert('Failed to sign up!')
         
-        const result = await response.json()
+        await response.json()
         throw redirect(308, '/login')
     } catch (error) {
         alert('Error during signup:' + error + '!')
@@ -82,17 +84,36 @@ export function continueAsGuest() {
 }
 
 export async function generatePlaylist() {
-    alert('Generating Playlist...')
+    try {
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/Artists/', {
+            method: 'GET',
+            withCredentials: true,
+            credentials: 'include',
+            headers: {
+                'Authorization': 'Bearer ' + jwt,
+                'Content-Type': 'application/json'
+            },
+        })
 
-    /* const data = {
-        jwt:   jwt,
-        genre: genre
+        if(!response.ok) alert('Failed to sign up!')
+
+        accessToken = await response.json()
+    } catch (error) {
+        alert('Error during signup:' + error + '!')
+    }
+
+    const data = {
+        genre: genre,
+        accessToken: accessToken
     }
 
     try {
-        const response = await fetch('url', {
-            method: 'POST',
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist', {
+            method: 'GET',
+            withCredentials: true,
+            credentials: 'include',
             headers: {
+                'Authorization': 'Bearer ' + jwt,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
@@ -101,8 +122,8 @@ export async function generatePlaylist() {
         if(!response.ok) alert('Failed to sign up!')
 
         playlist = await response.json()
-        throw redirect(308, '/catalog')
+        console.log(playlist)
     } catch (error) {
         alert('Error during signup:' + error + '!')
-    } */
+    }
 }
