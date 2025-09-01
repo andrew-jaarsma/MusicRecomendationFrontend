@@ -1,5 +1,4 @@
 import { writable, get } from 'svelte/store'
-import { redirect } from '@sveltejs/kit'
 import {goto } from "$app/navigation"
 
 export const firstName = writable('')
@@ -9,7 +8,6 @@ export const email    = writable('')
 export const password = writable('')
 
 export const genre = writable('')
-
 export let playlist = writable()
 
 export let jwt
@@ -44,7 +42,7 @@ export async function login() {
 
         goto("/catalog", { replaceState: true })
     } catch (error) {
-        alert('Error during login:' + error + '!')
+        await alert('Error during login:' + error + '!')
     }
 }
 
@@ -90,8 +88,7 @@ export async function generatePlaylist() {
             withCredentials: true,
             credentials: 'include',
             headers: {
-                'Authorization': 'Bearer ' + jwt,
-                'Content-Type': 'application/json'
+                'Authorization': 'Bearer ' + jwt
             },
         })
 
@@ -109,7 +106,7 @@ export async function generatePlaylist() {
 
     try {
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist', {
-            method: 'GET',
+            method: 'POST',
             withCredentials: true,
             credentials: 'include',
             headers: {
