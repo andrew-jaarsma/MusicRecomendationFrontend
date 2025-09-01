@@ -38,7 +38,7 @@ label {
 input {
     width: 100%;
 
-    padding:       0.7rem 0.7rem 0.7rem 1rem;
+    padding:       0.7rem 0.7rem 0.7rem 0;
     margin-bottom: 1rem;
 
     border:        1px solid rgba(255, 255, 255, 0.3);

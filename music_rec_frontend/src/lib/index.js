@@ -42,7 +42,7 @@ export async function login() {
 
 
 
-        throw redirect(308, '/catalog')
+        redirect(308, '/catalog')
     } catch (error) {
         alert('Error during login:' + error + '!')
     }
@@ -68,19 +68,19 @@ export async function signup() {
         if(!response.ok) alert('Failed to sign up!')
         
         await response.json()
-        throw redirect(308, '/login')
+        redirect(308, '/login')
     } catch (error) {
         alert('Error during signup:' + error + '!')
     }
 }
 
 export function signupDirect() {
-    throw redirect(308, "/signup")
+    redirect(308, "/signup")
 }
 
 export function continueAsGuest() {
     alert('Continuing as guest')
-    throw redirect(308, '/playlist-creator')
+    redirect(308, '/playlist-creator')
 }
 
 export async function generatePlaylist() {
