@@ -1,5 +1,6 @@
 import { writable, get } from 'svelte/store'
 import { redirect } from '@sveltejs/kit'
+import {goto } from "$app/navigation"
 
 export const firstName = writable('')
 export const lastName  = writable('')
@@ -41,8 +42,7 @@ export async function login() {
         console.log("Login response: ", jwt)
 
 
-
-        redirect(308, '/catalog')
+        goto("/catalog", { replaceState: true })
     } catch (error) {
         alert('Error during login:' + error + '!')
     }
@@ -68,19 +68,19 @@ export async function signup() {
         if(!response.ok) alert('Failed to sign up!')
         
         await response.json()
-        redirect(308, '/login')
+        goto("/login", { replaceState: true })
     } catch (error) {
         alert('Error during signup:' + error + '!')
     }
 }
 
 export function signupDirect() {
-    redirect(308, "/signup")
+    goto("/signup", { replaceState: true })
 }
 
 export function continueAsGuest() {
     alert('Continuing as guest')
-    redirect(308, '/playlist-creator')
+    goto("/playlist-creator", { replaceState: true })
 }
 
 export async function generatePlaylist() {
