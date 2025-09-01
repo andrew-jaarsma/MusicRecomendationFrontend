@@ -83,6 +83,10 @@ export function continueAsGuest() {
 }
 
 export async function generatePlaylist() {
+    const authHeader = `Bearer ${jwt}`
+    console.log("Sending Authorization header:", JSON.stringify(authHeader))
+
+
     try {
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/Artists/', {
             method: 'GET',
