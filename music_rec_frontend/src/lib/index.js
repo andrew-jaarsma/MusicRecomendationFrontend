@@ -37,7 +37,7 @@ export async function login() {
         if(!response.ok) alert('Failed to login!')
 
         const res = await response.json()
-        const jwt = JSON.parse(res.body).token
+        jwt = JSON.parse(res.body).token
         console.log("Login response: ", jwt)
 
 
