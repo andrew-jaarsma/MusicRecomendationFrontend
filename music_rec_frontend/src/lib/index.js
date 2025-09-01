@@ -86,7 +86,6 @@ export async function generatePlaylist() {
     try {
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/Artists/', {
             method: 'GET',
-            withCredentials: true,
             credentials: 'include',
             headers: {
                 'Authorization': 'Bearer ' + jwt
