@@ -25,7 +25,7 @@ export async function login() {
         console.log("Attempting...")
 
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
-            method: 'OPTIONS',
+            method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
@@ -89,7 +89,7 @@ export async function generatePlaylist() {
             withCredentials: true,
             credentials: 'include',
             headers: {
-                'Authorization': jwt
+                'Authorization': 'Bearer ' + jwt
             },
         })
 
@@ -111,7 +111,7 @@ export async function generatePlaylist() {
             withCredentials: true,
             credentials: 'include',
             headers: {
-                'Authorization': jwt,
+                'Authorization': 'Bearer ' + jwt,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
