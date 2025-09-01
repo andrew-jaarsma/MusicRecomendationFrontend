@@ -90,7 +90,7 @@ export async function generatePlaylist() {
             withCredentials: true,
             credentials: 'include',
             headers: {
-                'Authorization': 'Bearer ' + jwt,
+                'Authorization': 'Bearer ' + get(jwt),
                 'Content-Type': 'application/json'
             },
         })
@@ -113,7 +113,7 @@ export async function generatePlaylist() {
             withCredentials: true,
             credentials: 'include',
             headers: {
-                'Authorization': 'Bearer ' + jwt,
+                'Authorization': 'Bearer ' + get(jwt),
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
