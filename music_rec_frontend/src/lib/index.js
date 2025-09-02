@@ -83,10 +83,6 @@ export function continueAsGuest() {
 }
 
 export async function generatePlaylist() {
-    const authHeader = `Bearer ${jwt}`
-    console.log("Sending Authorization header:", JSON.stringify(authHeader))
-
-
     try {
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/Artists/', {
             method: 'GET',
@@ -98,7 +94,13 @@ export async function generatePlaylist() {
 
         if(!response.ok) alert('Failed to sign up!')
 
-        accessToken = await response.json()
+        const res = await response.json()
+        accessToken = JSON.parse(res.body).accessToken
+
+        console.log("Respone: ", res)
+        console.log("Body: ", res.body)
+        console.log("Parsed: ", JSON.parse(res.body))
+        console.log("Token: ", accessToken)
     } catch (error) {
         alert('Error during signup:' + error + '!')
     }
@@ -111,7 +113,6 @@ export async function generatePlaylist() {
     try {
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist', {
             method: 'POST',
-            withCredentials: true,
             credentials: 'include',
             headers: {
                 'Authorization': 'Bearer ' + jwt,
