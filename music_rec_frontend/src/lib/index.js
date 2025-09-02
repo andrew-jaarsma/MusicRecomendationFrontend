@@ -32,14 +32,13 @@ export async function login() {
             body: JSON.stringify(data)
         })
 
-        console.log("Response recieved: " + response)
+        console.log("Response received: " + await response)
 
         if(!response.ok) alert('Failed to login!')
 
         const res = await response.json()
         jwt = JSON.parse(res.body).token
-        console.log("Login response: ", jwt)
-
+        console.log("JWT: ", jwt)
 
         goto("/catalog", { replaceState: true })
     } catch (error) {
@@ -97,7 +96,7 @@ export async function generatePlaylist() {
         const res = await response.json()
         accessToken = JSON.parse(res.body).accessToken
 
-        console.log("Respone: ", res)
+        console.log("Response: ", res)
         console.log("Body: ", res.body)
         console.log("Parsed: ", JSON.parse(res.body))
         console.log("Token: ", accessToken)
