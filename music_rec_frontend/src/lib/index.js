@@ -124,7 +124,11 @@ export async function generatePlaylist() {
         if(!response.ok) alert('Failed to create playlist!')
 
         const res = await response.json()
-        playlist = JSON.parse(res.body).playlist
+        console.log("Response: ", res)
+        console.log("Body:", res.body)
+        console.log("Playlist: ", res.body.playlist)
+
+        playlist = res.body.playlist
         console.log(playlist)
         goto("/playlist-creator/playlist", { replaceState: true })
     } catch (error) {
