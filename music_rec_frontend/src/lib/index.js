@@ -83,6 +83,8 @@ export function continueAsGuest() {
 
 export async function generatePlaylist() {
     try {
+        console.log("Attempting...")
+
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/Artists/', {
             method: 'GET',
             credentials: 'include',
@@ -91,7 +93,9 @@ export async function generatePlaylist() {
             },
         })
 
-        if(!response.ok) alert('Failed to sign up!')
+        console.log("Response received: " + await response)
+
+        if(!response.ok) alert('Failed to create access token!')
 
         const res = await response.json()
         accessToken = JSON.parse(res.body).accessToken
@@ -101,7 +105,7 @@ export async function generatePlaylist() {
         console.log("Parsed: ", JSON.parse(res.body))
         console.log("Token: ", accessToken)
     } catch (error) {
-        alert('Error during signup:' + error + '!')
+        alert('Error while creating access token:' + error + '!')
     }
 
     const data = {
@@ -120,11 +124,11 @@ export async function generatePlaylist() {
             body: JSON.stringify(data)
         })
 
-        if(!response.ok) alert('Failed to sign up!')
+        if(!response.ok) alert('Failed to create playlist!')
 
         playlist = await response.json()
         console.log(playlist)
     } catch (error) {
-        alert('Error during signup:' + error + '!')
+        alert('Error during playlist creation:' + error + '!')
     }
 }
