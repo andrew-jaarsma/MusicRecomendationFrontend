@@ -98,11 +98,8 @@ export async function generatePlaylist() {
         if(!response.ok) alert('Failed to create access token!')
 
         const res = await response.json()
-        accessToken = res.body
+        accessToken = res.accessToken
 
-        console.log("Response: ", res)
-        console.log("Body: ", res.body)
-        console.log("Parsed: ", JSON.parse(res.body))
         console.log("Token: ", accessToken)
     } catch (error) {
         alert('Error while creating access token:' + error + '!')
