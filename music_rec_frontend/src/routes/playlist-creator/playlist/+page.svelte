@@ -1,8 +1,6 @@
 <script>
-    import { playlist } from '$lib/index.js'
+    import {playlist, plyName, savePlaylist} from '$lib/index.js'
 </script>
-
-<h1>New Playlist</h1>
 
 <div class="catalog-grid">
     {#each playlist as item}
@@ -12,4 +10,11 @@
             <a href="{item.spotifyUrl}">See on Spotify</a>
         </div>
     {/each}
+</div>
+
+<div class="container">
+    <label for="name">Playlist Name</label>
+    <input id="name" type="text" bind:value={$plyName} />
+
+    <button class="login" on:click={savePlaylist}>Save Playlist</button>
 </div>

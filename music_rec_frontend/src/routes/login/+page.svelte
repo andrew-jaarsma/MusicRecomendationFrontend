@@ -12,5 +12,5 @@
     <button class="login" on:click={login}>Login</button>
     <button class="signup" on:click={signupDirect}>Sign Up</button>
 
-    <button class="guest" on:click={continueAsGuest}>Continue as Guest</button>
+    <!--button class="guest" on:click={continueAsGuest}>Continue as Guest</button-->
 </div>
