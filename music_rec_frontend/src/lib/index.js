@@ -125,10 +125,9 @@ export async function generatePlaylist() {
 
         const res = await response.json()
         console.log("Response: ", res)
-        console.log("Body:", res.body)
-        console.log("Playlist: ", res.body.playlist)
+        console.log("Playlist: ", res.playlist)
 
-        playlist = res.body.playlist
+        playlist = res.playlist
         console.log(playlist)
         goto("/playlist-creator/playlist", { replaceState: true })
     } catch (error) {
