@@ -1,4 +1,3 @@
-<h1>Catalog</h1>
 <script>
     const playlists = [
         { id: 1, name: "Chill Vibes", date: "2023-10-01", image: "chill-vibes.jpg" },
@@ -8,6 +7,7 @@
 </script>
 
 <h1>Catalog</h1>
+
 <div class="catalog-grid">
     {#each playlists as playlist}
         <div class="grid-item">

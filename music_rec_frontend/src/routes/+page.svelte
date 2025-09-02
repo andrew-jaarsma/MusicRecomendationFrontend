@@ -1,4 +1,4 @@
 <script>
-    import { redirect } from "@sveltejs/kit"
-    throw redirect(308, '/login')
+    import {goto} from "$app/navigation";
+    goto("/login", { replaceState: true })
 </script>

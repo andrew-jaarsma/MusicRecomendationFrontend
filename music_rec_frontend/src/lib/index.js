@@ -106,7 +106,7 @@ export async function generatePlaylist() {
     }
 
     const data = {
-        genre: genre,
+        genre: get(genre),
         accessToken: accessToken
     }
 
@@ -123,8 +123,10 @@ export async function generatePlaylist() {
 
         if(!response.ok) alert('Failed to create playlist!')
 
-        playlist = await response.json()
+        const res = await response.json()
+        playlist = JSON.parse(res.body).playlist
         console.log(playlist)
+        goto("/playlist-creator/playlist", { replaceState: true })
     } catch (error) {
         alert('Error during playlist creation:' + error + '!')
     }
