@@ -7,9 +7,9 @@
 <div class="catalog-grid">
     {#each playlist as item}
         <div class="grid-item">
-            <h2>{playlist.title}</h2>
-            <p>{playlist.artist}</p>
-            <a href="{playlist.spotifyUrl}">See on Spotify</a>
+            <h2>{item.title}</h2>
+            <p>{item.artist}</p>
+            <a href="{item.spotifyUrl}">See on Spotify</a>
         </div>
     {/each}
 </div>
