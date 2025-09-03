@@ -163,11 +163,11 @@ export async function generatePlaylist() {
 
 export async function savePlaylist() {
     console.log('Name: ', get(plyName))
-    console.log('Playlist: ', JSON.stringify(get(playlist)))
+    console.log('Playlist: ', JSON.stringify(playlist))
 
     const data = {
         name: get(plyName),
-        playlist: JSON.stringify(get(playlist))
+        playlist: JSON.stringify(playlist)
     }
 
     console.log("Attempting save...")
