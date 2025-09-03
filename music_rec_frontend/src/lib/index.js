@@ -16,7 +16,7 @@ export let playlists = writable()
 export let jwt
 export let accessToken
 
-//TODO: Replace all urls with .env references oce you get it working.
+//TODO: Replace all urls with .env references once you get it working.
 
 export async function login() {
     const data = {
@@ -162,10 +162,15 @@ export async function generatePlaylist() {
 }
 
 export async function savePlaylist() {
+    console.log('Name: ', get(plyName))
+    console.log('Playlist: ', get(playlist))
+
     const data = {
         name: get(plyName),
         playlist: get(playlist)
     }
+
+    console.log("Attempting save...")
 
     try {
         const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist/Save', {
