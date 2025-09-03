@@ -161,14 +161,14 @@ export async function generatePlaylist() {
     }
 }
 
-/*export async function savePlaylist() {
+export async function savePlaylist() {
     const data = {
         name: get(plyName),
         playlist: get(playlist)
     }
 
     try {
-        const response = await fetch('url', {
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist/Save', {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -189,7 +189,7 @@ export async function generatePlaylist() {
 
 export async function getPlaylists() {
     try {
-        const response = await fetch('url', {
+        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist/Save', {
             method: 'GET',
             credentials: 'include',
             headers: {
@@ -203,4 +203,4 @@ export async function getPlaylists() {
     } catch (error) {
         alert('Error while retrieving the playlists: ' + error + "!")
     }
-}*/
+}
