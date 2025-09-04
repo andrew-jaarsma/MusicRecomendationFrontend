@@ -145,7 +145,7 @@ async function updateInformation(body) {
                 'Authorization': 'Bearer ' + jwt,
                 'Content-Type': 'application/json'
             },
-            body: body
+            body: JSON.stringify(body)
         })
         await response
 
@@ -179,7 +179,7 @@ export async function deleteAccount() {
             headers: {
                 'Authorization': 'Bearer ' + jwt
             },
-            body: body
+            body: JSON.stringify(body)
         })
         await response
 
