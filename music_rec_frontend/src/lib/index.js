@@ -54,7 +54,7 @@ export async function login() {
 
         if(jwt !== undefined && jwt !== null) {
             console.log("Successful login!")
-            goto("/catalog", { replaceState: true })
+            await goto("/catalog", { replaceState: true })
         }
         else {
             alert('Login Failed! Retry in a few seconds.')
@@ -95,7 +95,7 @@ export async function signup() {
         }
 
         console.log("Successful signup!")
-        goto("/login", { replaceState: true })
+        await goto("/login", { replaceState: true })
     } catch (error) {
         await alert('Error during signup: ' + error)
         console.log("Fatal error when signing up! " + error)
@@ -122,9 +122,9 @@ export async function deleteAccount() {
  * Sends the user to the signup page.
  * @author Andrew Jaarsma
  */
-export function signupDirect() {
+export async function signupDirect() {
     console.log("Redirecting to signup...")
-    goto("/signup", { replaceState: true })
+    await goto("/signup", { replaceState: true })
 }
 
 export async function generatePlaylist() {
@@ -181,7 +181,7 @@ export async function generatePlaylist() {
         playlist = res.playlist
 
         console.log("Successfully created the playlist!")
-        goto("/playlist-creator/playlist", { replaceState: true })
+        await goto("/playlist-creator/playlist", { replaceState: true })
     } catch (error) {
         alert('Error during playlist creation:' + error)
         console.log("Fatal error while creating playlist! " + error)
@@ -213,7 +213,7 @@ export async function savePlaylist() {
         if(!response.ok) alert('Failed to save playlist!')
 
         await response.json()
-        goto("/catalog", { replaceState: true })
+        await goto("/catalog", { replaceState: true })
     } catch (error) {
         alert('Error while saving playlist: ' + error + '!')
     }
@@ -239,5 +239,5 @@ export async function getPlaylists() {
 
 export async function viewPlaylist(vPlaylist) {
     playlist = vPlaylist
-    goto('/catalog/view', { replaceState: true })
+    await goto('/catalog/view', { replaceState: true })
 }

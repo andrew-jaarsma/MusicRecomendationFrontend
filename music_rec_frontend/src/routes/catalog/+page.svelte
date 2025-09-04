@@ -1,5 +1,5 @@
 <script>
-    import {getPlaylists, viewPlaylist} from '$lib'
+    import {playlists, getPlaylists, viewPlaylist} from '$lib'
     getPlaylists()
 </script>
 
