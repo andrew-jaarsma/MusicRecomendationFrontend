@@ -20,6 +20,7 @@ export let playlist  = writable() // The information for a newly generated playl
 export let playlists = writable() // A collection of all the playlists for the user account.
 
 export let jwt         // For authentication.
+export let writableJWT = writable()
 export let accessToken // To access the Spotify API.
 
 /**
@@ -51,6 +52,7 @@ export async function login() {
 
         const res = await response.json()
         jwt = JSON.parse(res.body).token
+        writableJWT = jwt
 
         if(jwt !== undefined && jwt !== null) {
             console.log("Successful login!")

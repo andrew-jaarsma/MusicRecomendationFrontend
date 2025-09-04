@@ -1,7 +1,7 @@
-<script> import { jwt } from '$lib/index.js' </script>
+<script> import { writableJWT } from '$lib/index.js' </script>
 
 <nav>
-    {#if jwt !== undefined && jwt !== null }
+    {#if writableJWT !== undefined && writableJWT !== null }
         <a href="/account"          sveltekit:prefetch>Account</a>
         <a href="/catalog"          sveltekit:prefetch>Catalog</a>
         <a href="/playlist-creator" sveltekit:prefetch>Create Playlist</a>
