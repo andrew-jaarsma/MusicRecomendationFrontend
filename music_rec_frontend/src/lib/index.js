@@ -104,20 +104,46 @@ export async function signup() {
     }
 }
 
-export async function updateInformation() {
+export async function updateFirstName() {
     const body = {
-        FirstName: firstName,
-        LastName: lastName,
-        Email: email,
+        FirstName: firstName
+    }
+
+    await updateInformation(body)
+}
+
+export async function updateLastName() {
+    const body = {
+        LastName: lastName
+    }
+
+    await updateInformation(body)
+}
+
+export async function updateEmail() {
+    const body = {
+        Email: email
+    }
+
+    await updateInformation(body)
+}
+
+export async function updatePassword() {
+    const body = {
         Password: password
     }
 
+    await updateInformation(body)
+}
+
+async function updateInformation(body) {
     try {
         const response = await fetch(`${AWS_URL}/users`, {
             method: 'PUT',
             credentials: 'include',
             headers: {
-                'Authorization': 'Bearer ' + jwt
+                'Authorization': 'Bearer ' + jwt,
+                'Content-Type': 'application/json'
             },
             body: body
         })
@@ -245,9 +271,6 @@ export async function generatePlaylist() {
 }
 
 export async function savePlaylist() {
-    console.log('Name: ', get(plyName))
-    console.log('Playlist: ', JSON.stringify(playlist))
-
     const data = {
         name: get(plyName),
         playlist: JSON.stringify(playlist)
@@ -294,8 +317,6 @@ export async function getPlaylists() {
 }
 
 export async function viewPlaylist(vPlaylist) {
-    console.log(vPlaylist)
-
     playlist = vPlaylist
     await goto('/catalog/view', { replaceState: true })
 }

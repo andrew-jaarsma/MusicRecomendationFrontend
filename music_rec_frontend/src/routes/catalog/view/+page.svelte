@@ -1,7 +1,7 @@
 <script> import { playlist } from '$lib' </script>
 
 <div class="catalog-grid">
-    {#each playlist as item}
+    {#each playlist.songs as item}
         <div class="grid-item">
             <h2>{item.title}</h2>
             <p>{item.artist}</p>
