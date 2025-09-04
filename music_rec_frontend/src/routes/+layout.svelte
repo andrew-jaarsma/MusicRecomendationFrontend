@@ -2,13 +2,16 @@
 
 <nav>
     {#if $writableJWT !== undefined && $writableJWT !== null }
-        <a href="/account"          sveltekit:prefetch>Account</a>
-        <a href="/catalog"          sveltekit:prefetch>Catalog</a>
-        <a href="/playlist-creator" sveltekit:prefetch>Create Playlist</a>
+
     {:else }
-        <a href="/login"  sveltekit:prefetch>Login</a>
-        <a href="/signup" sveltekit:prefetch>Sign Up</a>
     {/if}
+
+    <a href="/account"          sveltekit:prefetch>Account</a>
+    <a href="/catalog"          sveltekit:prefetch>Catalog</a>
+    <a href="/playlist-creator" sveltekit:prefetch>Create Playlist</a>
+
+    <a href="/login"  sveltekit:prefetch>Login</a>
+    <a href="/signup" sveltekit:prefetch>Sign Up</a>
 </nav>
 
 <slot />
