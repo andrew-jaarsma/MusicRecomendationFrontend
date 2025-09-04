@@ -19,7 +19,7 @@ export const plyName = writable('')
 export let playlist  = writable() // The information for a newly generated playlist.
 export let playlists = writable() // A collection of all the playlists for the user account.
 
-export let jwt         // For authentication.
+export let jwt // For authentication.
 export let writableJWT = writable()
 export let accessToken // To access the Spotify API.
 
