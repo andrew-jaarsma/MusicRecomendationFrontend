@@ -137,6 +137,8 @@ export async function updatePassword() {
 }
 
 async function updateInformation(body) {
+    console.log(body)
+
     try {
         const response = await fetch(`${AWS_URL}/users`, {
             method: 'PUT',
