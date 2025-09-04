@@ -106,7 +106,7 @@ export async function signup() {
 
 export async function updateFirstName() {
     const body = {
-        FirstName: firstName
+        FirstName: get(firstName)
     }
 
     await updateInformation(body)
@@ -114,7 +114,7 @@ export async function updateFirstName() {
 
 export async function updateLastName() {
     const body = {
-        LastName: lastName
+        LastName: get(lastName)
     }
 
     await updateInformation(body)
@@ -122,7 +122,7 @@ export async function updateLastName() {
 
 export async function updateEmail() {
     const body = {
-        Email: email
+        Email: get(email)
     }
 
     await updateInformation(body)
@@ -130,15 +130,13 @@ export async function updateEmail() {
 
 export async function updatePassword() {
     const body = {
-        Password: password
+        Password: get(password)
     }
 
     await updateInformation(body)
 }
 
 async function updateInformation(body) {
-    console.log(body)
-
     try {
         const response = await fetch(`${AWS_URL}/users`, {
             method: 'PUT',
