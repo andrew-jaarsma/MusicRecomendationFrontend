@@ -168,8 +168,8 @@ async function updateInformation(body) {
 
 export async function deleteAccount() {
     const body = {
-        FirstName: firstName,
-        Email: email
+        FirstName: get(firstName),
+        Email: get(email)
     }
 
     try {
