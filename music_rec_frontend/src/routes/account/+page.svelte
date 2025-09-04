@@ -2,6 +2,13 @@
     import { firstName, lastName, password, email, updateFirstName, updateLastName, updateEmail, updatePassword, deleteAccount } from '$lib/index.js'
 </script>
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
 <div class="container">
     <label for="firstname">New First Name:</label>
     <input id="firstname" type="text" bind:value={$firstName} />
