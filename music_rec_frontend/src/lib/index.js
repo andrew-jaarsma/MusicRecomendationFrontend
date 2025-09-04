@@ -1,23 +1,33 @@
 import { writable, get } from 'svelte/store'
-import {goto } from "$app/navigation"
+import { goto } from '$app/navigation'
 
+// To connect to the backend.
+const AWS_URL = `https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/`
+
+// For creating an  account, your first and last name are needed.
 export const firstName = writable('')
 export const lastName  = writable('')
 
+// For account creation and login. An email is sent to the provided address upon signup.
 export const email    = writable('')
 export const password = writable('')
 
-export const genre = writable('')
-export let playlist = writable()
+
+export const genre   = writable('')
 export const plyName = writable('')
 
-export let playlists = writable()
+export let playlist  = writable() // The information for a newly generated playlist.
+export let playlists = writable() // A collection of all the playlists for the user account.
 
-export let jwt
-export let accessToken
+export let jwt         // For authentication.
+export let accessToken // To access the Spotify API.
 
-//TODO: Replace all urls with .env references once you get it working.
-
+/**
+ * Collects the login data and sends an OPTIONS request to the login endpoint.
+ * If successful, a JWT will be sent back.
+ * @returns {Promise<void>}
+ * @author Andrew Jaarsma
+ */
 export async function login() {
     const data = {
         Email:    get(email),
@@ -27,14 +37,12 @@ export async function login() {
     try {
         console.log("Attempting Login...")
 
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/login', {
+        const response = await fetch(`${AWS_URL}/users/login`, {
             method: 'OPTIONS',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         })
-        await response
+        await response // Waits for the response to finish the fetch.
 
         if(!response.ok) {
             alert('Failed to Login!')
@@ -58,6 +66,12 @@ export async function login() {
     }
 }
 
+/**
+ * Collects to signup information and sends a POST request to the register endpoint.
+ * If successful, the user will be sent back to the login page to access their new account.
+ * @returns {Promise<void>
+ * @author Andrew Jaarsma
+ */
 export async function signup() {
     const data = {
         FirstName: get(firstName),
@@ -69,11 +83,9 @@ export async function signup() {
     try {
         console.log("Attempting Signup...")
 
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/register', {
+        const response = await fetch(`${AWS_URL}/users/register`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         })
 
@@ -90,14 +102,29 @@ export async function signup() {
     }
 }
 
+export async function updateName() {
+
+}
+
+export async function updateEmail() {
+
+}
+
+export async function updatePassword() {
+
+}
+
+export async function deleteAccount() {
+
+}
+
+/**
+ * Sends the user to the signup page.
+ * @author Andrew Jaarsma
+ */
 export function signupDirect() {
     console.log("Redirecting to signup...")
     goto("/signup", { replaceState: true })
-}
-
-export function continueAsGuest() {
-    alert('Continuing as guest. Redirecting to playlist creator...')
-    goto("/playlist-creator", { replaceState: true })
 }
 
 export async function generatePlaylist() {
@@ -208,4 +235,9 @@ export async function getPlaylists() {
     } catch (error) {
         alert('Error while retrieving the playlists: ' + error + "!")
     }
+}
+
+export async function viewPlaylist(vPlaylist) {
+    playlist = vPlaylist
+    goto('/catalog/view', { replaceState: true })
 }

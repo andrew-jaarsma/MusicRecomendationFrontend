@@ -1,1 +1,6 @@
-<h1>Home</h1>
+<script>
+    import { onMount } from 'svelte'
+    import { goto } from '$app/navigation'
+
+    onMount(() => { goto('/login', { replaceState: true }) })
+</script>

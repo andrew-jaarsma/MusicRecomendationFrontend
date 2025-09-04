@@ -176,18 +176,18 @@ button.signup:active {
     color: rgb(8, 145, 178);
 }
 
-button.guest {
-    background: rgba(20, 100, 100, 0.85);
+button.delete {
+    background: red;
     color: white;
 }
 
-button.guest:hover {
-    background: rgba(0, 80, 80, 0.9);
+button.delete:hover {
+    background: orange;
 }
 
-button.guest:active {
+button.delete:active {
     background: white;
-    color: rgb(0, 80, 80);
+    color: red;
 }
 
 /* Catalog Classes */

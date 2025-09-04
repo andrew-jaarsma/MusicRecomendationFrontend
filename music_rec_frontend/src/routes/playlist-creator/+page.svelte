@@ -1,6 +1,4 @@
-<script>
-    import { genre, generatePlaylist } from "$lib"
-</script>
+<script> import { genre, generatePlaylist } from '$lib' </script>
 
 <div class="container">
     <label for="genre">Genre:</label>

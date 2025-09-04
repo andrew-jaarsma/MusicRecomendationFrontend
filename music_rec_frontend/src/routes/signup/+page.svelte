@@ -1,6 +1,4 @@
-<script>
-    import { firstName, lastName, password, email, signup } from '$lib/index.js'
-</script>
+<script> import { firstName, lastName, password, email, signup } from '$lib/index.js' </script>
 
 <div class="container">
     <label for="firstname">First Name</label>
