@@ -69,7 +69,7 @@ export async function login() {
 /**
  * Collects to signup information and sends a POST request to the register endpoint.
  * If successful, the user will be sent back to the login page to access their new account.
- * @returns {Promise<void>
+ * @returns {Promise<void>}
  * @author Andrew Jaarsma
  */
 export async function signup() {
