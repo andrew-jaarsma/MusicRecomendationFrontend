@@ -2,7 +2,7 @@ import { writable, get } from 'svelte/store'
 import { goto } from '$app/navigation'
 
 // To connect to the backend.
-const AWS_URL = `https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/`
+const AWS_URL = `https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime`
 
 // For creating an  account, your first and last name are needed.
 export const firstName = writable('')
@@ -187,7 +187,7 @@ export async function generatePlaylist() {
     try {
         console.log("Requesting Access Token...")
 
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/Artists/', {
+        const response = await fetch(`${AWS_URL}/Artists`, {
             method: 'GET',
             credentials: 'include',
             headers: {
@@ -218,7 +218,7 @@ export async function generatePlaylist() {
     try {
         console.log("Generating Playlist...")
 
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist', {
+        const response = await fetch(`${AWS_URL}/users/songs/playlist`, {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -256,7 +256,7 @@ export async function savePlaylist() {
     console.log("Attempting save...")
 
     try {
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist/Save', {
+        const response = await fetch(`${AWS_URL}/users/songs/playlist/Save`, {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -277,7 +277,7 @@ export async function savePlaylist() {
 
 export async function getPlaylists() {
     try {
-        const response = await fetch('https://jn511kj1o6.execute-api.us-east-2.amazonaws.com/MusicTime/users/songs/playlist/Save', {
+        const response = await fetch(`${AWS_URL}/users/songs/playlist/Save`, {
             method: 'GET',
             credentials: 'include',
             headers: {
@@ -294,6 +294,8 @@ export async function getPlaylists() {
 }
 
 export async function viewPlaylist(vPlaylist) {
+    console.log(vPlaylist)
+
     playlist = vPlaylist
     await goto('/catalog/view', { replaceState: true })
 }
