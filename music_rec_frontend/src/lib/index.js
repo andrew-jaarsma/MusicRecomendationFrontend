@@ -104,20 +104,74 @@ export async function signup() {
     }
 }
 
-export async function updateName() {
+export async function updateInformation() {
+    const body = {
+        FirstName: firstName,
+        LastName: lastName,
+        Email: email,
+        Password: password
+    }
 
-}
+    try {
+        const response = await fetch(`${AWS_URL}/users`, {
+            method: 'PUT',
+            credentials: 'include',
+            headers: {
+                'Authorization': 'Bearer ' + jwt
+            },
+            body: body
+        })
+        await response
 
-export async function updateEmail() {
+        if(!response.ok) {
+            alert('Failed to Update User!')
+            console.log("Update response not OK!")
+        }
 
-}
+        console.log("Successfully updated the user!")
 
-export async function updatePassword() {
+        jwt = null
+        writableJWT = null
 
+        await goto('/login', { replaceState: true })
+    } catch (error) {
+        alert('Error while updating user:' + error)
+        console.log("Fatal error while updating user! " + error)
+    }
 }
 
 export async function deleteAccount() {
+    const body = {
+        FirstName: firstName,
+        Email: email
+    }
 
+    try {
+        const response = await fetch(`${AWS_URL}/users`, {
+            method: 'DELETE',
+            credentials: 'include',
+            headers: {
+                'Authorization': 'Bearer ' + jwt
+            },
+            body: body
+        })
+        await response
+
+        if(!response.ok) {
+            alert('Failed to Delete User!')
+            console.log("Delete response not OK!")
+        }
+
+        console.log("Successfully deleted the user!")
+
+        jwt = null
+        writableJWT = null
+
+        await goto('/login', { replaceState: true })
+    } catch (error) {
+        alert('Error while deleting user:' + error)
+        console.log("Fatal error while deleting user! " + error)
+    }
 }
 
 /**

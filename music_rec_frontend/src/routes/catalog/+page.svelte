@@ -10,7 +10,7 @@
         <div class="grid-item">
             <h2>{playlist.name}</h2>
             <p>Created on: {playlist.date}</p>
-            <button class="login" on:click={viewPlaylist(playlist)}>View Playlist</button>
+            <button class="login" on:click={() => viewPlaylist(playlist)}>View Playlist</button>
         </div>
     {/each}
 </div>
