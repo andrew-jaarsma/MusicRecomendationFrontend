@@ -299,8 +299,6 @@ export async function savePlaylist() {
 }
 
 export async function getPlaylists() {
-    playlists = null
-
     try {
         const response = await fetch(`${AWS_URL}/users/songs/playlist/Save`, {
             method: 'GET',
